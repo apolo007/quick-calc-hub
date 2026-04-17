@@ -4,21 +4,9 @@ import { allCalculators, searchCalculators, getCalculatorBySlug, getCalculatorsB
 import { categories } from '@/config/categories';
 import { useRecentCalculators } from '@/hooks/useRecentCalculators';
 import { Input } from '@/components/ui/input';
-import { Sparkles, Search, TrendingUp, Zap, Shield, ArrowRight, Calculator } from 'lucide-react';
+import { Sparkles, Search, TrendingUp, Zap, Shield, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
-
-const categoryGradients: Record<string, string> = {
-  finance: 'from-violet-500 to-purple-600',
-  health: 'from-emerald-500 to-teal-600',
-  math: 'from-blue-500 to-cyan-600',
-  'daily-life': 'from-orange-500 to-pink-600',
-  construction: 'from-amber-500 to-orange-600',
-  tech: 'from-indigo-500 to-blue-600',
-  education: 'from-pink-500 to-rose-600',
-  ecommerce: 'from-green-500 to-emerald-600',
-  advanced: 'from-fuchsia-500 to-purple-600',
-  miscellaneous: 'from-cyan-500 to-blue-600',
-};
+import { categoryGradients, getCategoryIcon } from '@/lib/category-icons';
 
 export default function Index() {
   const [query, setQuery] = useState('');
