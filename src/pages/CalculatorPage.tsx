@@ -172,14 +172,20 @@ export default function CalculatorPage({ config }: { config: CalculatorConfig })
             </div>
 
             {/* Charts */}
-            {(config.slug === 'emi-calculator' || config.slug === 'loan-calculator') && (
-              <EMIChart principal={Number(values.principal) || Number(values.amount) || 0} rate={Number(values.rate) || Number(values.interestRate) || 0} tenure={Number(values.tenure) || Number(values.years) || 0} />
+            {config.slug === 'emi-calculator' && (
+              <EMIChart principal={Number(values.principal) || 0} rate={Number(values.rate) || 0} tenure={Number(values.tenure) || 0} />
+            )}
+            {config.slug === 'loan-calculator' && (
+              <EMIChart principal={Number(values.amount) || 0} rate={Number(values.rate) || 0} tenure={(Number(values.tenure) || 0) / 12} />
             )}
             {config.slug === 'sip-calculator' && (
-              <SIPChart monthly={Number(values.monthly) || Number(values.amount) || 0} rate={Number(values.rate) || Number(values.expectedReturn) || 0} years={Number(values.years) || Number(values.tenure) || 0} />
+              <SIPChart monthly={Number(values.monthly) || 0} rate={Number(values.rate) || 0} years={Number(values.years) || 0} />
             )}
-            {(config.slug === 'compound-interest-calculator' || config.slug === 'simple-interest-calculator') && (
-              <CompoundChart principal={Number(values.principal) || 0} rate={Number(values.rate) || 0} years={Number(values.years) || Number(values.tenure) || 0} frequency={Number(values.frequency) || 1} />
+            {config.slug === 'compound-interest-calculator' && (
+              <CompoundChart principal={Number(values.principal) || 0} rate={Number(values.rate) || 0} years={Number(values.years) || 0} frequency={Number(values.compound) || 1} />
+            )}
+            {config.slug === 'simple-interest-calculator' && (
+              <CompoundChart principal={Number(values.principal) || 0} rate={Number(values.rate) || 0} years={Number(values.time) || 0} frequency={1} />
             )}
           </CardContent>
         </Card>
