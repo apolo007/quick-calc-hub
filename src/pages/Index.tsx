@@ -98,10 +98,11 @@ export default function Index() {
                 const c = getCalculatorBySlug(slug);
                 if (!c) return null;
                 const grad = categoryGradients[c.category] || 'from-primary to-accent';
+                const Icon = getCategoryIcon(c.category);
                 return (
                   <Link key={slug} to={`/calculator/${slug}`} className="group relative overflow-hidden rounded-2xl bg-card border border-border/60 p-5 hover:border-primary/50 transition-smooth hover:shadow-card hover:-translate-y-0.5">
                     <div className={`absolute -right-6 -top-6 w-20 h-20 rounded-full bg-gradient-to-br ${grad} opacity-10 group-hover:opacity-20 transition-opacity`} />
-                    <Calculator className="h-5 w-5 text-primary mb-3 relative" />
+                    <Icon className="h-5 w-5 text-primary mb-3 relative" />
                     <div className="font-semibold text-sm relative">{c.title}</div>
                     <div className="text-xs text-muted-foreground mt-1 capitalize relative">{c.category}</div>
                   </Link>
@@ -124,11 +125,12 @@ export default function Index() {
               const c = getCalculatorBySlug(slug);
               if (!c) return null;
               const grad = categoryGradients[c.category] || 'from-primary to-accent';
+              const Icon = getCategoryIcon(c.category);
               return (
                 <Link key={slug} to={`/calculator/${slug}`} className="group relative overflow-hidden rounded-3xl bg-card border border-border/60 p-7 hover:shadow-elegant transition-smooth hover:-translate-y-1">
                   <div className={`absolute -right-12 -top-12 w-40 h-40 rounded-full bg-gradient-to-br ${grad} opacity-10 group-hover:opacity-25 group-hover:scale-110 transition-all duration-500`} />
                   <div className={`relative h-12 w-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center mb-5 shadow-lg`}>
-                    <Calculator className="h-6 w-6 text-white" />
+                    <Icon className="h-6 w-6 text-white" />
                   </div>
                   <h3 className="font-bold text-lg mb-2 relative">{c.title}</h3>
                   <p className="text-sm text-muted-foreground line-clamp-2 relative mb-4">{c.description}</p>
@@ -145,12 +147,13 @@ export default function Index() {
         {categories.map(cat => {
           const calcs = getCalculatorsByCategory(cat.slug);
           const grad = categoryGradients[cat.slug] || 'from-primary to-accent';
+          const Icon = getCategoryIcon(cat.slug);
           return (
             <section key={cat.slug} className="mb-14" id={cat.slug}>
               <div className="flex items-end justify-between mb-6">
                 <div className="flex items-center gap-4">
                   <div className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center shadow-lg`}>
-                    <Calculator className="h-6 w-6 text-white" />
+                    <Icon className="h-6 w-6 text-white" />
                   </div>
                   <div>
                     <h2 className="text-2xl font-bold tracking-tight">{cat.title}</h2>
