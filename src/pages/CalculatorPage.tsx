@@ -13,6 +13,10 @@ import { getCalculatorsByCategory, getCalculatorBySlug } from '@/lib/calculator-
 import { getCategoryBySlug } from '@/config/categories';
 import { Share2, Save, ChevronRight } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { getCategoryIcon, categoryGradients } from '@/lib/category-icons';
+import { EMIChart } from '@/components/calculator-charts/EMIChart';
+import { SIPChart } from '@/components/calculator-charts/SIPChart';
+import { CompoundChart } from '@/components/calculator-charts/CompoundChart';
 
 export default function CalculatorPage({ config }: { config: CalculatorConfig }) {
   const [values, setValues] = useState<Record<string, any>>(() => {
