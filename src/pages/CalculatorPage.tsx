@@ -13,6 +13,10 @@ import { getCalculatorsByCategory, getCalculatorBySlug } from '@/lib/calculator-
 import { getCategoryBySlug } from '@/config/categories';
 import { Share2, Save, ChevronRight } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { getCategoryIcon, categoryGradients } from '@/lib/category-icons';
+import { EMIChart } from '@/components/calculator-charts/EMIChart';
+import { SIPChart } from '@/components/calculator-charts/SIPChart';
+import { CompoundChart } from '@/components/calculator-charts/CompoundChart';
 
 export default function CalculatorPage({ config }: { config: CalculatorConfig }) {
   const [values, setValues] = useState<Record<string, any>>(() => {
@@ -78,12 +82,28 @@ export default function CalculatorPage({ config }: { config: CalculatorConfig })
           <nav className="flex items-center gap-1.5 text-sm text-muted-foreground mb-6">
             <Link to="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to={`/category/${config.category}`} className="hover:text-primary transition-colors">{category?.title}</Link>
+            <Link to={`/category/${config.category}`} className="hover:text-primary transition-colors flex items-center gap-1.5">
+              {(() => { const Icon = getCategoryIcon(config.category); return <Icon className="h-3.5 w-3.5" />; })()}
+              {category?.title}
+            </Link>
             <ChevronRight className="h-3 w-3" />
             <span className="text-foreground font-medium">{config.title}</span>
           </nav>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">{config.title}</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl">{config.description}</p>
+          <div className="flex items-start gap-5">
+            {(() => {
+              const Icon = getCategoryIcon(config.category);
+              const grad = categoryGradients[config.category] || 'from-primary to-accent';
+              return (
+                <div className={`shrink-0 h-14 w-14 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center shadow-elegant`}>
+                  <Icon className="h-7 w-7 text-white" />
+                </div>
+              );
+            })()}
+            <div>
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">{config.title}</h1>
+              <p className="text-lg text-muted-foreground max-w-2xl">{config.description}</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -150,6 +170,23 @@ export default function CalculatorPage({ config }: { config: CalculatorConfig })
               <Button variant="outline" size="sm" onClick={handleShare} className="rounded-full"><Share2 className="h-4 w-4 mr-1" />Share</Button>
               <Button variant="outline" size="sm" onClick={handleSave} className="rounded-full"><Save className="h-4 w-4 mr-1" />Save Result</Button>
             </div>
+
+            {/* Charts */}
+            {config.slug === 'emi-calculator' && (
+              <EMIChart principal={Number(values.principal) || 0} rate={Number(values.rate) || 0} tenure={Number(values.tenure) || 0} />
+            )}
+            {config.slug === 'loan-calculator' && (
+              <EMIChart principal={Number(values.amount) || 0} rate={Number(values.rate) || 0} tenure={(Number(values.tenure) || 0) / 12} />
+            )}
+            {config.slug === 'sip-calculator' && (
+              <SIPChart monthly={Number(values.monthly) || 0} rate={Number(values.rate) || 0} years={Number(values.years) || 0} />
+            )}
+            {config.slug === 'compound-interest-calculator' && (
+              <CompoundChart principal={Number(values.principal) || 0} rate={Number(values.rate) || 0} years={Number(values.years) || 0} frequency={Number(values.compound) || 1} />
+            )}
+            {config.slug === 'simple-interest-calculator' && (
+              <CompoundChart principal={Number(values.principal) || 0} rate={Number(values.rate) || 0} years={Number(values.time) || 0} frequency={1} />
+            )}
           </CardContent>
         </Card>
 
