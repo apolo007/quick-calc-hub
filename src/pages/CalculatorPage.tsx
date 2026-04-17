@@ -72,26 +72,33 @@ export default function CalculatorPage({ config }: { config: CalculatorConfig })
         <script type="application/ld+json">{JSON.stringify(generateHowToSchema(config))}</script>
       </Helmet>
 
-      <div className="container py-6 max-w-4xl">
-        {/* Breadcrumbs */}
-        <nav className="flex items-center gap-1 text-sm text-muted-foreground mb-6">
-          <Link to="/" className="hover:text-foreground">Home</Link>
-          <ChevronRight className="h-3 w-3" />
-          <Link to={`/category/${config.category}`} className="hover:text-foreground">{category?.title}</Link>
-          <ChevronRight className="h-3 w-3" />
-          <span className="text-foreground">{config.title}</span>
-        </nav>
+      {/* Hero header */}
+      <div className="relative overflow-hidden gradient-mesh border-b border-border/40">
+        <div className="container py-10 max-w-4xl relative">
+          <nav className="flex items-center gap-1.5 text-sm text-muted-foreground mb-6">
+            <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+            <ChevronRight className="h-3 w-3" />
+            <Link to={`/category/${config.category}`} className="hover:text-primary transition-colors">{category?.title}</Link>
+            <ChevronRight className="h-3 w-3" />
+            <span className="text-foreground font-medium">{config.title}</span>
+          </nav>
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">{config.title}</h1>
+          <p className="text-lg text-muted-foreground max-w-2xl">{config.description}</p>
+        </div>
+      </div>
 
-        <h1 className="text-3xl font-bold mb-2">{config.title}</h1>
-        <p className="text-muted-foreground mb-6">{config.description}</p>
-
+      <div className="container py-10 max-w-4xl">
         {/* Calculator Card */}
-        <Card className="mb-8">
+        <Card className="mb-10 shadow-elegant border-border/60 overflow-hidden">
+          <div className="h-1 gradient-primary" />
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg">Calculate</CardTitle>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-primary animate-glow-pulse" />
+              Calculate instantly
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2">
               {config.fields.map(field => (
                 <div key={field.name}>
                   <Label htmlFor={field.name} className="text-sm font-medium">{field.label}</Label>
@@ -100,16 +107,16 @@ export default function CalculatorPage({ config }: { config: CalculatorConfig })
                       id={field.name}
                       value={values[field.name]}
                       onChange={e => handleChange(field.name, e.target.value)}
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background mt-1.5"
+                      className="flex h-11 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background mt-1.5 focus:border-primary focus:outline-none transition-colors"
                     >
                       {field.options?.map(opt => (
                         <option key={String(opt.value)} value={opt.value}>{opt.label}</option>
                       ))}
                     </select>
                   ) : field.type === 'date' ? (
-                    <Input id={field.name} type="date" value={values[field.name]} onChange={e => handleChange(field.name, e.target.value)} className="mt-1.5" />
+                    <Input id={field.name} type="date" value={values[field.name]} onChange={e => handleChange(field.name, e.target.value)} className="mt-1.5 h-11" />
                   ) : field.type === 'text' ? (
-                    <Input id={field.name} type="text" value={values[field.name]} placeholder={field.placeholder} onChange={e => handleChange(field.name, e.target.value)} className="mt-1.5" />
+                    <Input id={field.name} type="text" value={values[field.name]} placeholder={field.placeholder} onChange={e => handleChange(field.name, e.target.value)} className="mt-1.5 h-11" />
                   ) : (
                     <Input
                       id={field.name}
@@ -120,7 +127,7 @@ export default function CalculatorPage({ config }: { config: CalculatorConfig })
                       step={field.step || 1}
                       placeholder={field.placeholder}
                       onChange={e => handleChange(field.name, parseFloat(e.target.value) || 0)}
-                      className="mt-1.5"
+                      className="mt-1.5 h-11"
                     />
                   )}
                 </div>
@@ -128,20 +135,20 @@ export default function CalculatorPage({ config }: { config: CalculatorConfig })
             </div>
 
             {/* Results */}
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {results.map((r, i) => (
-                <div key={i} className={`rounded-lg p-4 ${r.highlight ? 'bg-primary/10 border border-primary/20' : 'bg-muted'}`}>
-                  <div className="text-xs text-muted-foreground mb-1">{r.label}</div>
-                  <div className={`text-lg font-semibold ${r.highlight ? 'text-primary' : ''}`}>
+                <div key={i} className={`rounded-2xl p-5 transition-smooth ${r.highlight ? 'gradient-primary text-primary-foreground shadow-glow' : 'bg-muted/60 border border-border/60'}`}>
+                  <div className={`text-xs uppercase tracking-wider mb-1.5 ${r.highlight ? 'opacity-80' : 'text-muted-foreground'}`}>{r.label}</div>
+                  <div className="text-2xl font-bold tracking-tight">
                     {r.prefix}{r.value}{r.suffix}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="flex gap-2 mt-4">
-              <Button variant="outline" size="sm" onClick={handleShare}><Share2 className="h-4 w-4 mr-1" />Share</Button>
-              <Button variant="outline" size="sm" onClick={handleSave}><Save className="h-4 w-4 mr-1" />Save Result</Button>
+            <div className="flex gap-2 mt-6">
+              <Button variant="outline" size="sm" onClick={handleShare} className="rounded-full"><Share2 className="h-4 w-4 mr-1" />Share</Button>
+              <Button variant="outline" size="sm" onClick={handleSave} className="rounded-full"><Save className="h-4 w-4 mr-1" />Save Result</Button>
             </div>
           </CardContent>
         </Card>
